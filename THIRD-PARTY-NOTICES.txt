@@ -5,7 +5,7 @@ communication and image metadata handling. These components are provided
 under their respective licences; their original authors retain their
 copyrights.
 
-Main components identified in the macOS camera runtime:
+Principal components identified in the macOS camera runtime:
 
 - gphoto2 2.5.32 — GNU General Public License, version 2 (GPL-2.0).
 - libgphoto2 2.5.34 and libgphoto2_port 0.12.2 — GNU Lesser General
@@ -16,15 +16,11 @@ Main components identified in the macOS camera runtime:
   (LGPL-2.1).
 - popt 1.19 — MIT License.
 
-Corresponding source code, applicable licence texts and build information
-are being assembled in the following repository:
+Source archives, checksums, licence information and build notes for the
+identified components are published at:
 
 https://github.com/alibail/photo2print-third-party
 
-The repository must contain the exact corresponding source and any
-modifications/build materials required by the applicable licences before
-this notice is used with a released binary.
-
 This list highlights the principal components. Additional supporting
-libraries may also be present in the distributed runtime and are covered
-by their respective licences.
+libraries may also be present in the distributed runtime and remain
+subject to their respective licences.
