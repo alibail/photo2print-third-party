@@ -1,18 +1,46 @@
 # Source compliance status
 
-**Status: in preparation — not yet complete for a binary release.**
+**Status: source archives published; final release compliance checks remain.**
 
-This repository has been created to hold corresponding source and licence materials for the third-party components distributed with Photo2Print.
+## Published source archives
 
-Before relying on this repository as the source-code offer for a release, the maintainer must:
+The following upstream source archives are committed under `source/archives/`:
 
-1. Add the exact gphoto2 2.5.32 and libgphoto2 2.5.34 source trees used for the build, including any local modifications.
-2. Add the libgphoto2_port 0.12.2 source (part of the libgphoto2 source distribution) and any patches.
-3. Record exact source provenance for bundled libexif, libusb, popt, libltdl and libintl libraries, and provide the corresponding source/patches as required by their licences.
-4. Include build scripts, configuration options and other materials required by the relevant licences.
-5. Compare the source and build records against the exact binaries shipped in the application.
-6. Verify the applicable GPL/LGPL notices, source-offer wording and LGPL relinking/replacement arrangements for each macOS distribution format.
+- gphoto2 2.5.32
+- libgphoto2 2.5.34 (includes the libgphoto2_port source)
+- libexif 0.6.26
+- libusb 1.0.30
+- popt 1.19
+- GNU libtool 2.6.2
+- GNU gettext 1.0
 
-Do not describe this repository as containing all corresponding source until these steps have been completed. A link to a repository is only useful if it contains the exact corresponding source required for the distributed binaries and remains accessible for the required period.
+Their SHA-256 values are recorded in `source/archives/SHA256SUMS`.
 
-The current macOS runtime is target-built. Do not replace or rebuild the user's existing `camera-runtime` as part of this documentation work.
+## Comparison with the macOS build directories
+
+The maintainer compared freshly extracted gphoto2 2.5.32 and libgphoto2 2.5.34 source archives against the corresponding working directories in `~/PhotoWorkflowBuild/downloads`.
+
+The comparison reported no lines indicating that an existing file's contents differed. The reported differences were additional files in the working build directories (generated build/configuration files, build outputs, sample photos and test programs) and some packaging/example files present only in the pristine source archives. No local source patch was identified by this comparison.
+
+This is a useful check, but it is not a complete binary-to-source reproducibility audit. The original source archives are retained unchanged in this repository.
+
+## Known macOS build environment
+
+The build logs identify the target as Apple Silicon macOS:
+
+- Build/host: `aarch64-apple-darwin25.6.0`
+- gphoto2: version 2.5.32, built with `gcc`
+- libgphoto2: version 2.5.34, built with `gcc -std=gnu23`
+
+The recorded compiler/linker settings are summarised in `BUILD-CONFIGURATION.md`. Paths have been made relative/generic rather than publishing the maintainer's local home-directory path.
+
+## Remaining before relying on this repository for a commercial binary release
+
+1. Preserve the exact configure/build/install commands and any build scripts used for the distributed binaries. The configuration log values are documented, but this repository does not yet claim to contain a fully reproducible build recipe.
+2. Confirm whether any changes were made outside the two compared source directories, including patches or configuration changes applied during the build.
+3. Confirm the exact source provenance and licence notice for every bundled supporting library, particularly the actual libintl runtime library.
+4. Review the applicable GPL/LGPL source-distribution, notice, and LGPL library replacement/relinking requirements for the macOS application packaging and signing arrangement.
+
+Do not describe this repository as a completed corresponding-source release until those points have been checked. The relevant obligations depend on the exact binaries and how they are distributed.
+
+The existing target-Mac-built `camera-runtime` must not be replaced or rebuilt as part of this documentation work.
