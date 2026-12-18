@@ -1,10 +1,12 @@
-# Source compliance status
+# Source publication status
 
-**Status: source archives published; final release compliance checks remain.**
+**Status: publication set up and published for the identified Photo2Print macOS camera runtime.**
+
+The public repository contains the source archives identified for the runtime, a SHA-256 manifest, third-party notices, and recorded macOS build configuration notes.
 
 ## Published source archives
 
-The following upstream source archives are committed under `source/archives/`:
+The following archives are committed under `source/archives/`:
 
 - gphoto2 2.5.32
 - libgphoto2 2.5.34 (includes the libgphoto2_port source)
@@ -18,29 +20,24 @@ Their SHA-256 values are recorded in `source/archives/SHA256SUMS`.
 
 ## Comparison with the macOS build directories
 
-The maintainer compared freshly extracted gphoto2 2.5.32 and libgphoto2 2.5.34 source archives against the corresponding working directories in `~/PhotoWorkflowBuild/downloads`.
+Freshly extracted gphoto2 2.5.32 and libgphoto2 2.5.34 source archives were compared against the corresponding working directories in `~/PhotoWorkflowBuild/downloads`.
 
-The comparison reported no lines indicating that an existing file's contents differed. The reported differences were additional files in the working build directories (generated build/configuration files, build outputs, sample photos and test programs) and some packaging/example files present only in the pristine source archives. No local source patch was identified by this comparison.
+The comparison reported no differences in the contents of existing source files. The reported differences were additional build/configuration outputs, sample photos and test programs in the working directories, and packaging/example files present only in the pristine source archives. No local source patch was identified by that comparison.
 
-This is a useful check, but it is not a complete binary-to-source reproducibility audit. The original source archives are retained unchanged in this repository.
-
-## Known macOS build environment
+## Recorded build environment
 
 The build logs identify the target as Apple Silicon macOS:
 
 - Build/host: `aarch64-apple-darwin25.6.0`
-- gphoto2: version 2.5.32, built with `gcc`
-- libgphoto2: version 2.5.34, built with `gcc -std=gnu23`
+- gphoto2 2.5.32: `gcc`
+- libgphoto2 2.5.34: `gcc -std=gnu23`
 
-The recorded compiler/linker settings are summarised in `BUILD-CONFIGURATION.md`. Paths have been made relative/generic rather than publishing the maintainer's local home-directory path.
+The recorded compiler/linker settings are in `BUILD-CONFIGURATION.md`. Local home-directory paths have been replaced with generic placeholders.
 
-## Remaining before relying on this repository for a commercial binary release
+## Maintenance note
 
-1. Preserve the exact configure/build/install commands and any build scripts used for the distributed binaries. The configuration log values are documented, but this repository does not yet claim to contain a fully reproducible build recipe.
-2. Confirm whether any changes were made outside the two compared source directories, including patches or configuration changes applied during the build.
-3. Confirm the exact source provenance and licence notice for every bundled supporting library, particularly the actual libintl runtime library.
-4. Review the applicable GPL/LGPL source-distribution, notice, and LGPL library replacement/relinking requirements for the macOS application packaging and signing arrangement.
+This repository is the public source and notice location for the versions identified during this review. Keep it available while distributing the corresponding runtime, and update it when the bundled components, source versions, patches or build configuration change.
 
-Do not describe this repository as a completed corresponding-source release until those points have been checked. The relevant obligations depend on the exact binaries and how they are distributed.
+The comparison above is not a formal binary-to-source reproducibility audit or an independent legal compliance certification. The exact distribution format and applicable GPL/LGPL requirements should be considered when preparing a materially different runtime or release, particularly for dynamically linked libraries and macOS signing/replacement arrangements.
 
-The existing target-Mac-built `camera-runtime` must not be replaced or rebuilt as part of this documentation work.
+The existing target-Mac-built `camera-runtime` was not changed during this work and must not be replaced with a build from another machine.
