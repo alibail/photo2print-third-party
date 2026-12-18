@@ -1,0 +1,26 @@
+THIRD-PARTY SOFTWARE NOTICES
+
+Photo2Print includes or distributes open-source components used for camera
+communication and image metadata handling. These components are provided
+under their respective licences; their original authors retain their
+copyrights.
+
+Main components identified in the macOS camera runtime:
+
+- gphoto2 2.5.32 — GNU General Public License, version 2 (GPL-2.0).
+- libgphoto2 2.5.34 and libgphoto2_port 0.12.2 — GNU Lesser General
+  Public License, version 2.1 (LGPL-2.1).
+- libexif 0.6.26 — GNU Lesser General Public License, version 2.1
+  (LGPL-2.1).
+- libusb 1.0.30 — GNU Lesser General Public License, version 2.1
+  (LGPL-2.1).
+- popt 1.19 — MIT License.
+
+The relevant licence texts and corresponding source-code materials are
+provided at:
+
+https://github.com/alibail/photo2print-third-party
+
+This list highlights the principal components. Additional supporting
+libraries may also be present in the distributed runtime and are covered
+by their respective licences.
